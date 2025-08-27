@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>365 Hari Progress Belajar</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dark-blue-1: #0a192f;
+        --dark-blue-2: #112240;
+        --dark-blue-3: #172a45;
+        --accent-blue: #64ffda;
+        --light-blue: #8892b0;
+        --white: #e6f1ff;
+        --success: #64ffda;
+        --warning: #ffd166;
+        --danger: #f25f5c;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--dark-blue-1) 0%,
+          var(--dark-blue-2) 100%
+        );
+        color: var(--white);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-blue);
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: var(--light-blue);
+        font-size: 1.1rem;
+      }
+
+      .dashboard {
+        background: var(--dark-blue-2);
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: var(--dark-blue-3);
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-blue);
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        color: var(--light-blue);
+        font-size: 0.9rem;
+      }
+
+      .progress-container {
+        background: var(--dark-blue-3);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+      }
+
+      .progress-bar {
+        height: 20px;
+        background: rgba(100, 255, 218, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 15px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent-blue) 0%, #4ecdc4 100%);
+        border-radius: 10px;
+        transition: width 0.5s ease;
+        width: 0%;
+      }
+
+      .calendar-container {
+        background: var(--dark-blue-2);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        margin-bottom: 30px;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .calendar-day {
+        aspect-ratio: 1;
+        background: var(--dark-blue-3);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .calendar-day:hover {
+        transform: scale(1.05);
+        background: var(--accent-blue);
+        color: var(--dark-blue-1);
+      }
+
+      .calendar-day.completed {
+        background: var(--success);
+        color: var(--dark-blue-1);
+      }
+
+      .calendar-day.partial {
+        background: linear-gradient(
+          135deg,
+          var(--success) 50%,
+          var(--dark-blue-3) 50%
+        );
+      }
+
+      .calendar-day.missed {
+        background: var(--danger);
+        color: var(--white);
+      }
+
+      .calendar-day.today {
+        border: 2px solid var(--accent-blue);
+      }
+
+      .calendar-header {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-bottom: 10px;
+        text-align: center;
+        font-weight: 600;
+        color: var(--accent-blue);
+      }
+
+      .input-section {
+        background: var(--dark-blue-2);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--light-blue);
+        font-weight: 500;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--dark-blue-3);
+        border-radius: 8px;
+        background: var(--dark-blue-3);
+        color: var(--white);
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent-blue);
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .btn {
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue) 0%,
+          #4ecdc4 100%
+        );
+        color: var(--dark-blue-1);
+        border: none;
+        padding: 15px 30px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(100, 255, 218, 0.3);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 25, 47, 0.9);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background: var(--dark-blue-2);
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        color: var(--light-blue);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .day-details {
+        margin-top: 20px;
+      }
+
+      .streak-indicator {
+        display: inline-flex;
+        align-items: center;
+        background: var(--dark-blue-3);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        color: var(--accent-blue);
+      }
+
+      .fire-icon {
+        margin-right: 8px;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 15px;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .calendar-grid {
+          grid-template-columns: repeat(7, 1fr);
+          gap: 4px;
+        }
+
+        .calendar-day {
+          font-size: 0.8rem;
+          padding: 4px;
+        }
+      }
+
+      .export-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .date-range {
+        text-align: center;
+        color: var(--light-blue);
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">📚 365 Hari Progress Belajar</div>
+        <p class="subtitle">
+          Jejak perjalanan belajar Anda selama setahun penuh dimulai dari hari
+          ini
+        </p>
+      </header>
+
+      <div class="dashboard">
+        <div id="date-range" class="date-range">
+          <!-- Date range will be generated by JavaScript -->
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="streak-indicator">
+              <span class="fire-icon">🔥</span>
+              <span id="current-streak">0</span> hari
+            </div>
+            <div class="stat-label">Streak Saat Ini</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="total-days">0</div>
+            <div class="stat-label">Hari Belajar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="completion-rate">0%</div>
+            <div class="stat-label">Tingkat Penyelesaian</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="total-hours">0</div>
+            <div class="stat-label">Total Jam Belajar</div>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <h3>Progress 365 Hari</h3>
+          <div class="progress-bar">
+            <div class="progress-fill" id="year-progress"></div>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-top: 10px;
+            "
+          >
+            <span>Hari 1</span>
+            <span id="current-day">Hari 0</span>
+            <span>Hari 365</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calendar-container">
+        <h3>Kalender Progress 365 Hari</h3>
+        <div class="calendar-header">
+          <div>M</div>
+          <div>S</div>
+          <div>S</div>
+          <div>R</div>
+          <div>K</div>
+          <div>J</div>
+          <div>S</div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- Calendar days will be generated by JavaScript -->
+        </div>
+      </div>
+
+      <div class="input-section">
+        <h3>Catat Progress Hari Ini</h3>
+        <form id="progress-form">
+          <div class="form-group">
+            <label for="date">Tanggal</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-group">
+            <label for="hours">Durasi Belajar (jam)</label>
+            <input
+              type="number"
+              id="hours"
+              min="0.5"
+              max="24"
+              step="0.5"
+              placeholder="2.5"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="topic">Topik Belajar</label>
+            <input
+              type="text"
+              id="topic"
+              placeholder="Contoh: JavaScript Fundamentals"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="notes">Catatan/Kesimpulan</label>
+            <textarea
+              id="notes"
+              placeholder="Apa yang telah Anda pelajari hari ini?"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn">Simpan Progress</button>
+        </form>
+
+        <div class="export-buttons">
+          <button class="btn" onclick="exportData()">Ekspor Data</button>
+          <button class="btn" onclick="importData()">Impor Data</button>
+          <input
+            type="file"
+            id="import-file"
+            accept=".json"
+            style="display: none"
+            onchange="handleFileImport(this.files[0])"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="day-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-date">Detail Hari</h3>
+          <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div class="day-details" id="day-details">
+          <!-- Day details will be populated here -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let progressData =
+        JSON.parse(localStorage.getItem("learningProgress")) || {};
+      const today = new Date();
+      const startDate = new Date(today);
+      const endDate = new Date(today);
+      endDate.setDate(today.getDate() + 364); // 365 hari termasuk hari ini
+
+      // Initialize the app
+      function initApp() {
+        updateDateRange();
+        updateStats();
+        renderCalendar();
+        setupForm();
+        setCurrentDate();
+      }
+
+      // Update date range display
+      function updateDateRange() {
+        const options = { year: "numeric", month: "long", day: "numeric" };
+        const startFormatted = startDate.toLocaleDateString("id-ID", options);
+        const endFormatted = endDate.toLocaleDateString("id-ID", options);
+
+        document.getElementById(
+          "date-range"
+        ).textContent = `Periode: ${startFormatted} - ${endFormatted}`;
+      }
+
+      // Set current date in the form
+      function setCurrentDate() {
+        const dateInput = document.getElementById("date");
+        const now = new Date();
+        const localDate = new Date(
+          now.getTime() - now.getTimezoneOffset() * 60000
+        );
+        dateInput.value = localDate.toISOString().split("T")[0];
+
+        // Set min and max dates to the 365-day range
+        dateInput.min = startDate.toISOString().split("T")[0];
+        dateInput.max = endDate.toISOString().split("T")[0];
+      }
+
+      // Update statistics
+      function updateStats() {
+        const totalDays = Object.keys(progressData).length;
+        const totalHours = Object.values(progressData).reduce(
+          (sum, day) => sum + (day.hours || 0),
+          0
+        );
+
+        // Calculate days passed in current 365-day period
+        const todayMidnight = new Date();
+        todayMidnight.setHours(0, 0, 0, 0);
+        const startMidnight = new Date(startDate);
+        startMidnight.setHours(0, 0, 0, 0);
+
+        const daysPassed = Math.max(
+          1,
+          Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24)) +
+            1
+        );
+        const completionRate =
+          daysPassed > 0 ? Math.round((totalDays / daysPassed) * 100) : 0;
+
+        document.getElementById("total-days").textContent = totalDays;
+        document.getElementById("total-hours").textContent =
+          totalHours.toFixed(1);
+        document.getElementById("completion-rate").textContent =
+          completionRate + "%";
+        document.getElementById("current-day").textContent =
+          "Hari " + daysPassed;
+        document.getElementById("year-progress").style.width =
+          Math.min((daysPassed / 365) * 100, 100) + "%";
+
+        // Calculate current streak
+        let currentStreak = 0;
+        let currentDate = new Date(todayMidnight);
+
+        // Check if today is completed
+        const todayString = todayMidnight.toISOString().split("T")[0];
+        if (progressData[todayString]) {
+          currentStreak++;
+          currentDate.setDate(currentDate.getDate() - 1);
+        }
+
+        // Continue checking previous days
+        while (currentDate >= startMidnight) {
+          const dateString = currentDate.toISOString().split("T")[0];
+          if (progressData[dateString]) {
+            currentStreak++;
+            currentDate.setDate(currentDate.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+
+        document.getElementById("current-streak").textContent = currentStreak;
+      }
+
+      // Render calendar
+      function renderCalendar() {
+        const calendarGrid = document.getElementById("calendar-grid");
+        calendarGrid.innerHTML = "";
+
+        // Create 365 days starting from today
+        for (let i = 0; i < 365; i++) {
+          const dayDate = new Date(startDate);
+          dayDate.setDate(startDate.getDate() + i);
+
+          // Skip if date is in the future beyond today
+          if (dayDate > today && i > 0) {
+            const futureDay = document.createElement("div");
+            futureDay.className = "calendar-day";
+            futureDay.textContent = dayDate.getDate();
+            futureDay.style.opacity = "0.5";
+            calendarGrid.appendChild(futureDay);
+            continue;
+          }
+
+          const dateString = dayDate.toISOString().split("T")[0];
+
+          const dayElement = document.createElement("div");
+          dayElement.className = "calendar-day";
+          dayElement.textContent = dayDate.getDate();
+
+          // Add classes based on progress
+          if (progressData[dateString]) {
+            dayElement.classList.add("completed");
+          } else if (
+            dayDate < today &&
+            dayDate.getDay() !== 0 &&
+            dayDate.getDay() !== 6
+          ) {
+            dayElement.classList.add("missed");
+          }
+
+          // Highlight today
+          const todayMidnight = new Date();
+          todayMidnight.setHours(0, 0, 0, 0);
+          if (dayDate.getTime() === todayMidnight.getTime()) {
+            dayElement.classList.add("today");
+          }
+
+          // Add click event (only for past and present days)
+          if (dayDate <= today) {
+            dayElement.addEventListener("click", () =>
+              showDayDetails(dateString)
+            );
+          } else {
+            dayElement.style.cursor = "default";
+          }
+
+          calendarGrid.appendChild(dayElement);
+        }
+      }
+
+      // Show day details in modal
+      function showDayDetails(dateString) {
+        const modal = document.getElementById("day-modal");
+        const modalDate = document.getElementById("modal-date");
+        const dayDetails = document.getElementById("day-details");
+
+        const date = new Date(dateString);
+        modalDate.textContent = date.toLocaleDateString("id-ID", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        if (progressData[dateString]) {
+          const data = progressData[dateString];
+          dayDetails.innerHTML = `
+                    <p><strong>Durasi:</strong> ${data.hours} jam</p>
+                    <p><strong>Topik:</strong> ${data.topic}</p>
+                    <p><strong>Catatan:</strong> ${
+                      data.notes || "Tidak ada catatan"
+                    }</p>
+                    <p><strong>Disimpan pada:</strong> ${new Date(
+                      data.timestamp
+                    ).toLocaleString("id-ID")}</p>
+                `;
+        } else {
+          dayDetails.innerHTML = "<p>Belum ada progress untuk hari ini.</p>";
+        }
+
+        modal.style.display = "flex";
+      }
+
+      // Close modal
+      function closeModal() {
+        document.getElementById("day-modal").style.display = "none";
+      }
+
+      // Setup form submission
+      function setupForm() {
+        const form = document.getElementById("progress-form");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const date = document.getElementById("date").value;
+          const hours = parseFloat(document.getElementById("hours").value);
+          const topic = document.getElementById("topic").value;
+          const notes = document.getElementById("notes").value;
+
+          // Validate date is within the 365-day range
+          const selectedDate = new Date(date);
+          if (selectedDate < startDate || selectedDate > endDate) {
+            alert("Tanggal harus berada dalam periode 365 hari dari hari ini!");
+            return;
+          }
+
+          // Save progress
+          progressData[date] = {
+            hours: hours,
+            topic: topic,
+            notes: notes,
+            timestamp: new Date().toISOString(),
+          };
+
+          // Save to localStorage
+          localStorage.setItem(
+            "learningProgress",
+            JSON.stringify(progressData)
+          );
+
+          // Update UI
+          updateStats();
+          renderCalendar();
+
+          // Reset form
+          form.reset();
+          setCurrentDate();
+
+          alert("Progress berhasil disimpan! 🔥");
+        });
+      }
+
+      // Export data
+      function exportData() {
+        const dataStr = JSON.stringify(progressData, null, 2);
+        const dataUri =
+          "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
+
+        const exportFileDefaultName = "progress-belajar.json";
+
+        const linkElement = document.createElement("a");
+        linkElement.setAttribute("href", dataUri);
+        linkElement.setAttribute("download", exportFileDefaultName);
+        linkElement.click();
+      }
+
+      // Import data
+      function importData() {
+        document.getElementById("import-file").click();
+      }
+
+      function handleFileImport(file) {
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const importedData = JSON.parse(e.target.result);
+            progressData = importedData;
+            localStorage.setItem(
+              "learningProgress",
+              JSON.stringify(progressData)
+            );
+            updateStats();
+            renderCalendar();
+            alert("Data berhasil diimpor!");
+          } catch (error) {
+            alert("Error: File tidak valid");
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // Initialize the app when DOM is loaded
+      document.addEventListener("DOMContentLoaded", initApp);
+
+      // Close modal when clicking outside
+      window.addEventListener("click", function (e) {
+        const modal = document.getElementById("day-modal");
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    </script>
+  </body>
+</html>
